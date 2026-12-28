@@ -1698,6 +1698,18 @@ html[dir="rtl"] .seam {
 /* the added rail should not sit under the grain overlay */
 body::after { z-index: 3; }
 
+/* ---------- 6. the glass hugs its content ---------- */
+/* his panel was a fixed 44cqw box: title at the top, badge at the bottom,
+   a large void in between. Shorter panel, shorter plate, no empty strip. */
+.fc-plate { aspect-ratio: 5 / 4 !important; }
+.fc-panel { height: 28cqw !important; bottom: 5cqw !important; }
+.fc-info { top: 7.5%; }
+@media (max-width: 640px) {
+  .fc-plate { aspect-ratio: 5 / 4.15 !important; }
+  .fc-panel { height: 37cqw !important; bottom: 5cqw !important; }
+  .fc-info { top: 8%; }
+}
+
 </style>
 </head>
 <body>
