@@ -1710,6 +1710,258 @@ body::after { z-index: 3; }
   .fc-info { top: 8%; }
 }
 
+/* =========================================================
+   PREVIEW SKIN 2 — case studies, live demo, hover clips,
+   proof strip, command palette. Additive, same as skin.css.
+   ========================================================= */
+
+/* ---------- case study pages ---------- */
+.case {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #050506;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: none;
+}
+.case.on { display: block; }
+html.case-open, html.case-open body { overflow: hidden; }
+
+.case-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 44px);
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.96), rgba(5, 5, 6, 0.72) 70%, rgba(5, 5, 6, 0));
+  backdrop-filter: blur(10px);
+}
+.case-back, .case-live {
+  font-family: var(--body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #d6ded3;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 9px 15px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s var(--ease);
+}
+.case-back:hover, .case-live:hover { border-color: rgba(198, 255, 61, 0.55); color: var(--lime); }
+.case-count { font-size: 10px; letter-spacing: 0.22em; color: #7f8a7c; text-transform: uppercase; }
+
+.case-body { max-width: 880px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 44px) 120px; }
+.case-kicker { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin: 0 0 14px; }
+.case-h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.case-block { margin-top: clamp(30px, 5vw, 48px); }
+.case-label {
+  margin: 0 0 12px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8d9a89;
+}
+.case-p { margin: 0 0 12px; font-size: 16px; line-height: 1.75; color: #dfe5db; max-width: 62ch; }
+.case-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 62ch; }
+.case-list li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.65; color: #cfd6cb; }
+.case-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 1px; background: var(--lime);
+}
+html[dir="rtl"] .case-list li { padding-left: 0; padding-right: 18px; }
+html[dir="rtl"] .case-list li::before { left: auto; right: 0; }
+.case-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.case-stack li {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #d3dccf;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 7px 12px;
+}
+.case-shot { width: 100%; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.09); margin-top: 8px; }
+.case-todo {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px dashed rgba(198, 255, 61, 0.55);
+  border-radius: 10px;
+  color: var(--lime);
+  background: rgba(198, 255, 61, 0.05);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.case-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+
+/* ---------- card buttons: case study + live demo ---------- */
+.fc-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+.fc-more {
+  font-family: var(--body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(198, 255, 61, 0.45);
+  padding: 0 0 3px;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.fc-more:hover { border-color: var(--lime); }
+
+/* ---------- the live demo inside the EduSchedule card ---------- */
+.demo {
+  margin-top: 16px;
+  border: 1px solid rgba(198, 255, 61, 0.28);
+  border-radius: 18px;
+  background: rgba(10, 13, 10, 0.8);
+  overflow: hidden;
+}
+.demo-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px;
+  font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.demo-bar button {
+  background: none; border: 0; color: #cfd6cb; cursor: pointer;
+  font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.demo-frame { position: relative; height: 420px; background: #0b151b; }
+.demo-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.demo-fallback {
+  position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center; background: #0b151b;
+}
+.demo-fallback img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.demo-fallback span {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  font-size: 11px; color: #dfe5db; background: rgba(5, 5, 6, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 8px 10px;
+}
+.demo.failed .demo-fallback { display: flex; }
+.demo.failed iframe { visibility: hidden; }
+@media (max-width: 640px) { .demo-frame { height: 340px; } }
+
+/* ---------- hover clip ---------- */
+.fc-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+  border-radius: inherit;
+}
+.fc-clip.on { opacity: 1; }
+
+/* ---------- proof strip ---------- */
+.proof { padding: clamp(60px, 8vw, 100px) 0 0; }
+.proof-inner {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.proof-i { background: rgba(8, 10, 8, 0.92); padding: 22px 20px; }
+.proof-i b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  color: var(--lime);
+  letter-spacing: -0.01em;
+}
+.proof-i span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.5; color: #93a08f; }
+@media (max-width: 760px) {
+  .proof-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- command palette ---------- */
+.cmdk-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 96px;
+  z-index: 60;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 14, 16, 0.85);
+  color: #dfe5db;
+  cursor: pointer;
+  transition: 0.3s var(--ease);
+  backdrop-filter: blur(10px);
+}
+.cmdk-btn:hover { border-color: rgba(198, 255, 61, 0.6); color: var(--lime); }
+.cmdk-btn svg { width: 18px; height: 18px; }
+
+.cmdk {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  padding: 12vh 16px 16px;
+  background: rgba(3, 4, 3, 0.72);
+  backdrop-filter: blur(6px);
+}
+.cmdk.on { display: block; }
+.cmdk-box {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  background: rgba(12, 15, 12, 0.98);
+  border: 1px solid rgba(198, 255, 61, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+.cmdk-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #f4f4f4;
+  font-family: var(--body);
+  font-size: 15px;
+  padding: 16px 18px;
+  outline: none;
+}
+.cmdk-list { list-style: none; margin: 0; padding: 6px; max-height: 52vh; overflow-y: auto; }
+.cmdk-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 12px; border-radius: 10px; cursor: pointer;
+  font-size: 13.5px; color: #d6ded3;
+}
+.cmdk-list li .k { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7f8a7c; }
+.cmdk-list li[aria-selected="true"] { background: rgba(198, 255, 61, 0.12); color: var(--lime); }
+.cmdk-list li[aria-selected="true"] .k { color: rgba(198, 255, 61, 0.7); }
+.cmdk-empty { padding: 16px 18px; font-size: 13px; color: #8d9a89; }
+.cmdk-foot {
+  display: flex; gap: 14px; padding: 10px 18px 14px;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f7a6c;
+}
+
 </style>
 </head>
 <body>
@@ -1918,7 +2170,7 @@ body::after { z-index: 3; }
         </div>
 
         <ul class="work-grid">
-          <li class="work-item reveal" data-cat="grad">
+          <li class="work-item reveal" data-cat="grad" data-case="eduschedule">
             <a class="fc" href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener" aria-label="EduSchedule — open the live site">
               <div class="fc-plate">
                 <span class="fc-back" aria-hidden="true"></span>
@@ -1939,7 +2191,7 @@ body::after { z-index: 3; }
             </a>
           </li>
 
-          <li class="work-item reveal" data-cat="web">
+          <li class="work-item reveal" data-cat="web" data-case="shaarawi">
             <a class="fc" href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener" aria-label="Shaarawi Pitch — open the live site">
               <div class="fc-plate">
                 <span class="fc-back" aria-hidden="true"></span>
@@ -1960,7 +2212,7 @@ body::after { z-index: 3; }
             </a>
           </li>
 
-          <li class="work-item reveal" data-cat="brand">
+          <li class="work-item reveal" data-cat="brand" data-case="linea">
             <a class="fc" href="https://linea-eg.vercel.app/linea/" target="_blank" rel="noopener" aria-label="Linea — open the live site">
               <div class="fc-plate">
                 <span class="fc-back" aria-hidden="true"></span>
@@ -1981,7 +2233,7 @@ body::after { z-index: 3; }
             </a>
           </li>
 
-          <li class="work-item reveal" data-cat="app">
+          <li class="work-item reveal" data-cat="app" data-case="repofinder">
             <a class="fc" href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener" aria-label="Repo Finder — open the repository">
               <div class="fc-plate">
                 <span class="fc-back" aria-hidden="true"></span>
@@ -3185,6 +3437,467 @@ if (track && musicBtn) {
   onScroll();
   setTimeout(onScroll, 400);
   setTimeout(onScroll, 1400);
+})();
+
+</script>
+<script>
+/* =========================================================
+   PREVIEW SKIN 2 — case studies, live demo, hover clips,
+   proof strip and the command palette. Additive only.
+   Every fact below comes from the live app, its repo or his
+   GitHub. Anything that cannot be observed is a visible
+   placeholder for Omar to fill, never invented copy.
+   ========================================================= */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lang = () => (root.lang === 'ar' ? 'ar' : 'en');
+  const T = (v) => (v && typeof v === 'object' ? (v[lang()] || v.en) : v);
+
+  const L2 = {
+    en: {
+      caseStudy: 'Case study', liveDemo: 'Live demo', back: 'Back to the page',
+      openLive: 'Open the live site', openRepo: 'Repository',
+      what: 'What it is', problem: 'The problem it solves', built: 'What he built',
+      stack: 'Stack', shots: 'Screenshots', next: 'What he would do next',
+      role: 'His role', when: 'Timeline',
+      demoNote: 'Live page embedded from omar-tech1.github.io. Scroll inside it.',
+      demoFailed: 'The embedded page did not load. The screenshot is from his portfolio.',
+      proof: [
+        ['2.8 MB', 'the whole page, one file'],
+        ['0.6 s', 'load, cold cache, measured on this build'],
+        ['RTL', 'English and Arabic, both directions'],
+        ['No framework', 'hand-written HTML, CSS and JavaScript']
+      ],
+      search: 'Jump to', placeholder: 'Search sections and projects…', empty: 'Nothing matches.'
+    },
+    ar: {
+      caseStudy: 'دراسة الحالة', liveDemo: 'تجربة حية', back: 'رجوع للصفحة',
+      openLive: 'افتح الموقع', openRepo: 'المستودع',
+      what: 'ما هو', problem: 'المشكلة التي يحلها', built: 'ما بناه',
+      stack: 'التقنيات', shots: 'صور', next: 'ما سيفعله بعد ذلك',
+      role: 'دوره', when: 'المدة',
+      demoNote: 'الصفحة الحقيقية مدمجة من omar-tech1.github.io. مرّر بداخلها.',
+      demoFailed: 'الصفحة المدمجة لم تُحمّل. الصورة من ملف أعماله.',
+      proof: [
+        ['2.8 ميجا', 'الصفحة كاملة، ملف واحد'],
+        ['0.6 ثانية', 'التحميل، كاش فارغ، مقيس على هذا البناء'],
+        ['RTL', 'إنجليزي وعربي، الاتجاهين'],
+        ['بدون فريمورك', 'HTML وCSS وJavaScript مكتوبة بيده']
+      ],
+      search: 'اذهب إلى', placeholder: 'ابحث في الأقسام والمشاريع…', empty: 'لا يوجد تطابق.'
+    }
+  };
+
+  const TODO = '[عمر: اكتب هنا]';
+
+  const CASES = {
+    eduschedule: {
+      n: '01', name: 'EduSchedule', tag: 'React · RTL · university timetable',
+      live: 'https://omar-tech1.github.io/EduSchedule/',
+      repo: 'https://github.com/omar-tech1/EduSchedule',
+      what: {
+        en: 'A timetable site for the Faculty of Specific Education. It shows the schedule for each department and year, prints as one page, and has an admin dashboard for entering the data.',
+        ar: 'موقع جداول لكلية التربية النوعية. يعرض جدول كل قسم وكل سنة دراسية، ويُطبع في صفحة واحدة، وبه لوحة تحكم لإدخال البيانات.'
+      },
+      built: [
+        { en: 'Department and year schedules in one place', ar: 'جداول الأقسام والسنوات في مكان واحد' },
+        { en: 'A one-page print layout', ar: 'تنسيق طباعة في صفحة واحدة' },
+        { en: 'An admin dashboard for entering schedules', ar: 'لوحة تحكم لإدخال الجداول' },
+        { en: 'Arabic-first, right to left', ar: 'عربي أولًا، من اليمين لليسار' },
+        { en: 'Dark and light theme, remembered in the browser', ar: 'ثيم غامق وفاتح، محفوظ في المتصفح' }
+      ],
+      stack: ['React (Create React App)', 'JavaScript', 'CSS', 'GitHub Pages'],
+      shot: 'shot-eduschedule'
+    },
+    shaarawi: {
+      n: '02', name: 'Shaarawi Pitch', tag: 'TypeScript · PostgreSQL · booking',
+      live: 'https://shaarawi-web.vercel.app/',
+      repo: 'https://github.com/omar-tech1/shaarawi-websitee',
+      what: {
+        en: 'A booking site for a football pitch, in Arabic. A visitor picks a day and an hour, leaves a name and a phone number, and gets a reference code. The owner opens an admin view to see and manage the bookings.',
+        ar: 'موقع حجز لملعب كرة قدم، بالعربية. الزائر يختار اليوم والساعة، ويكتب الاسم ورقم الهاتف، ويحصل على كود حجز. وصاحب الملعب يفتح لوحة إدارة ليرى الحجوزات ويديرها.'
+      },
+      built: [
+        { en: 'Hour-by-hour booking grid with a price per hour', ar: 'شبكة حجز بالساعة مع سعر لكل ساعة' },
+        { en: 'Bookings stored in PostgreSQL, with the prices in their own table', ar: 'الحجوزات محفوظة في PostgreSQL، والأسعار في جدول مستقل' },
+        { en: 'A reference code for each booking', ar: 'كود مرجعي لكل حجز' },
+        { en: 'An admin view behind a password and a signed session', ar: 'لوحة إدارة خلف كلمة مرور وجلسة موقّعة' },
+        { en: 'Fully Arabic, right to left', ar: 'عربي بالكامل، من اليمين لليسار' }
+      ],
+      stack: ['TypeScript', 'PostgreSQL (Neon / Supabase)', 'JWT session', 'Vercel'],
+      shot: 'shot-shaarawi'
+    },
+    linea: {
+      n: '03', name: 'Linea', tag: 'HTML · CSS · one file',
+      live: 'https://linea-eg.vercel.app/linea/',
+      repo: 'https://github.com/omar-tech1/Linea',
+      what: {
+        en: 'A furniture catalogue with a configurator. The whole site is one self-contained HTML file: markup, styles, scripts and product images in the same document. No build step and no dependencies.',
+        ar: 'كتالوج أثاث مع أداة تخصيص. الموقع كله ملف HTML واحد مكتفٍ بذاته: الترميز والتنسيقات والسكربتات وصور المنتجات في نفس الملف. بدون خطوة بناء وبدون أي مكتبات.'
+      },
+      built: [
+        { en: 'An intro, a hero video, then the catalogue', ar: 'مقدمة، فيديو في الأعلى، ثم الكتالوج' },
+        { en: 'A filterable product grid', ar: 'شبكة منتجات قابلة للتصفية' },
+        { en: 'A configurator for the pieces', ar: 'أداة تخصيص للقطع' },
+        { en: 'A right-to-left Arabic catalogue page', ar: 'صفحة كتالوج عربية من اليمين لليسار' },
+        { en: 'Everything in one file, no build step', ar: 'كل شيء في ملف واحد، بدون بناء' }
+      ],
+      stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+      shot: 'shot-linea'
+    },
+    repofinder: {
+      n: '04', name: 'Repo Finder', tag: 'JavaScript · GitHub API',
+      live: 'https://omar-tech1.github.io/REPO-FINDER/',
+      repo: 'https://github.com/omar-tech1/REPO-FINDER',
+      what: {
+        en: 'A search page for GitHub. You type a user or an organisation and it shows their repositories as cards, read from the public GitHub API.',
+        ar: 'صفحة بحث في GitHub. تكتب اسم مستخدم أو منظمة فيعرض مستودعاتها ككروت، مقروءة من واجهة GitHub العامة.'
+      },
+      built: [
+        { en: 'Search by username or organisation', ar: 'بحث باسم المستخدم أو المنظمة' },
+        { en: 'Results as cards', ar: 'النتائج ككروت' },
+        { en: 'Loading and empty states', ar: 'حالات التحميل والفراغ' },
+        { en: 'The public GitHub API over fetch', ar: 'واجهة GitHub العامة عبر fetch' }
+      ],
+      stack: ['JavaScript / TypeScript', 'GitHub REST API', 'Font Awesome', 'GitHub Pages'],
+      shot: 'shot-repofinder'
+    }
+  };
+
+  const ORDER = ['eduschedule', 'shaarawi', 'linea', 'repofinder'];
+  const SHOTS = {};
+  document.querySelectorAll('.work-item .fc-file-c img').forEach((img, i) => {
+    if (ORDER[i]) SHOTS[ORDER[i]] = img.src;
+  });
+
+  /* =========================================================
+     1. case study overlay
+     ========================================================= */
+  const overlay = document.createElement('section');
+  overlay.className = 'case';
+  overlay.id = 'case';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML =
+    '<div class="case-top">' +
+      '<button class="case-back" type="button"></button>' +
+      '<span class="case-count"></span>' +
+    '</div>' +
+    '<div class="case-body" id="caseBody"></div>';
+  document.body.appendChild(overlay);
+
+  const backBtn = overlay.querySelector('.case-back');
+  const countEl = overlay.querySelector('.case-count');
+  const bodyEl = overlay.querySelector('.case-body');
+
+  function renderCase(key) {
+    const c = CASES[key];
+    const L = L2[lang()];
+    const i = ORDER.indexOf(key);
+    countEl.textContent = c.n + ' / 04';
+    backBtn.textContent = '← ' + L.back;
+
+    const list = (items) => '<ul class="case-list">' +
+      items.map((x) => '<li>' + T(x) + '</li>').join('') + '</ul>';
+    const todo = '<p class="case-todo">' + TODO + '</p>';
+
+    bodyEl.innerHTML =
+      '<p class="case-kicker">' + L.caseStudy + ' · ' + c.n + '</p>' +
+      '<h1 class="case-h1">' + c.name + '</h1>' +
+      '<p class="case-p" style="margin-top:14px;color:#8d9a89">' + c.tag + '</p>' +
+      '<div class="case-block"><p class="case-label">' + L.what + '</p>' +
+        '<p class="case-p">' + T(c.what) + '</p></div>' +
+      '<div class="case-block"><p class="case-label">' + L.problem + '</p>' + todo + '</div>' +
+      '<div class="case-block"><p class="case-label">' + L.built + '</p>' + list(c.built) + '</div>' +
+      '<div class="case-block"><p class="case-label">' + L.stack + '</p>' +
+        '<ul class="case-stack">' + c.stack.map((s) => '<li>' + s + '</li>').join('') + '</ul></div>' +
+      '<div class="case-block"><p class="case-label">' + L.shots + '</p>' +
+        (SHOTS[key] ? '<img class="case-shot" src="' + SHOTS[key] + '" alt="' + c.name + '">' : todo) + '</div>' +
+      '<div class="case-block"><p class="case-label">' + L.role + '</p>' + todo + '</div>' +
+      '<div class="case-block"><p class="case-label">' + L.next + '</p>' + todo + '</div>' +
+      '<div class="case-actions">' +
+        '<a class="case-live" href="' + c.live + '" target="_blank" rel="noopener">' + L.openLive + ' ↗</a>' +
+        '<a class="case-live" href="' + c.repo + '" target="_blank" rel="noopener">' + L.openRepo + ' ↗</a>' +
+      '</div>';
+  }
+
+  let openKey = null;
+  function openCase(key) {
+    openKey = key;
+    renderCase(key);
+    overlay.classList.add('on');
+    overlay.setAttribute('aria-hidden', 'false');
+    root.classList.add('case-open');
+    overlay.scrollTop = 0;
+    backBtn.focus({ preventScroll: true });
+  }
+  function closeCase() {
+    openKey = null;
+    overlay.classList.remove('on');
+    overlay.setAttribute('aria-hidden', 'true');
+    root.classList.remove('case-open');
+  }
+  function route() {
+    const m = location.hash.match(/^#\/case\/([a-z]+)$/);
+    if (m && CASES[m[1]]) { if (openKey !== m[1]) openCase(m[1]); }
+    else if (openKey) closeCase();
+  }
+  window.addEventListener('hashchange', route);
+  backBtn.addEventListener('click', () => { location.hash = '#work'; });
+
+
+  /* =========================================================
+     2. card buttons + hover clips + the live demo
+     ========================================================= */
+  const items = Array.from(document.querySelectorAll('.work-item'));
+
+  items.forEach((li, idx) => {
+    const key = li.dataset.case || ORDER[idx];
+    const card = li.querySelector('.fc');
+    const panel = li.querySelector('.fc-panel');
+    const info = li.querySelector('.fc-info');
+    if (!card || !panel || !key) return;
+
+    /* case study link, inside the glass under the subtitle */
+    const links = document.createElement('div');
+    links.className = 'fc-links';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'fc-more';
+    more.dataset.case = key;
+    more.textContent = L2.en.caseStudy + ' →';
+    more.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      location.hash = '#/case/' + key;
+    });
+    links.appendChild(more);
+
+    if (key === 'eduschedule') {
+      const demoBtn = document.createElement('button');
+      demoBtn.type = 'button';
+      demoBtn.className = 'fc-more';
+      demoBtn.dataset.demo = key;
+      demoBtn.textContent = L2.en.liveDemo + ' ↓';
+      demoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleDemo(li);
+      });
+      links.appendChild(demoBtn);
+    }
+    (info || panel).appendChild(links);
+
+    /* hover clip: nothing is fetched until the pointer is on the card */
+    const plate = li.querySelector('.fc-plate');
+    const shot = li.querySelector('.fc-file-c img');
+    if (plate && shot) {
+      const v = document.createElement('video');
+      v.className = 'fc-clip';
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.preload = 'none';
+      v.poster = shot.src;
+      v.dataset.src = 'clip-' + key + '.mp4';
+      plate.appendChild(v);
+      card.addEventListener('pointerenter', () => {
+        if (!v.src) v.src = v.dataset.src;
+        v.classList.add('on');
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      });
+      card.addEventListener('pointerleave', () => {
+        v.classList.remove('on');
+        v.pause();
+        try { v.currentTime = 0; } catch (err) {}
+      });
+    }
+  });
+
+  function toggleDemo(li) {
+    let demo = li.querySelector('.demo');
+    if (demo) { demo.remove(); return; }
+    const shot = li.querySelector('.fc-file-c img');
+    demo = document.createElement('div');
+    demo.className = 'demo';
+    demo.innerHTML =
+      '<div class="demo-bar"><span>Live · EduSchedule</span>' +
+      '<button type="button" class="demo-close">Close ✕</button></div>' +
+      '<div class="demo-frame"><iframe title="EduSchedule live demo" loading="lazy" ' +
+      'referrerpolicy="no-referrer"></iframe>' +
+      '<div class="demo-fallback">' + (shot ? '<img src="' + shot.src + '" alt="">' : '') +
+      '<span>' + L2[lang()].demoFailed + '</span></div></div>';
+    li.appendChild(demo);
+    const frame = demo.querySelector('iframe');
+    const close = demo.querySelector('.demo-close');
+    close.addEventListener('click', () => demo.remove());
+    let settled = false;
+    frame.addEventListener('load', () => { settled = true; });
+    frame.src = CASES.eduschedule.live;
+    setTimeout(() => { if (!settled) demo.classList.add('failed'); }, 9000);
+    frame.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  /* =========================================================
+     3. proof strip — measured numbers only
+     ========================================================= */
+  const services = document.getElementById('services');
+  if (services) {
+    const strip = document.createElement('section');
+    strip.className = 'proof';
+    strip.innerHTML = '<div class="proof-inner">' +
+      L2.en.proof.map((p) => '<div class="proof-i"><b>' + p[0] + '</b><span>' + p[1] + '</span></div>').join('') +
+      '</div>';
+    services.parentNode.insertBefore(strip, services);
+  }
+
+  /* =========================================================
+     4. command palette
+     ========================================================= */
+  const btn = document.createElement('button');
+  btn.className = 'cmdk-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Search');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>';
+  document.body.appendChild(btn);
+
+  const palette = document.createElement('div');
+  palette.className = 'cmdk';
+  palette.setAttribute('role', 'dialog');
+  palette.setAttribute('aria-modal', 'true');
+  palette.innerHTML =
+    '<div class="cmdk-box">' +
+      '<input class="cmdk-input" type="text" autocomplete="off" spellcheck="false">' +
+      '<ul class="cmdk-list" role="listbox"></ul>' +
+      '<div class="cmdk-foot"><span>↑ ↓</span><span>↵</span><span>esc</span></div>' +
+    '</div>';
+  document.body.appendChild(palette);
+  const input = palette.querySelector('.cmdk-input');
+  const list = palette.querySelector('.cmdk-list');
+
+  const SECTIONS = [
+    ['top', '01', { en: 'Intro', ar: 'المقدمة' }],
+    ['work', '02', { en: 'Work', ar: 'العمل' }],
+    ['services', '03', { en: 'Services', ar: 'الخدمات' }],
+    ['process', '04', { en: 'Process', ar: 'العملية' }],
+    ['about', '05', { en: 'About', ar: 'عني' }],
+    ['contact', '06', { en: 'Contact', ar: 'تواصل' }]
+  ];
+
+  let rows = [];
+  let sel = 0;
+
+  function buildRows() {
+    const L = L2[lang()];
+    const base = SECTIONS.map((s) => ({
+      label: T(s[2]), kind: L.search, action: () => { location.hash = '#' + s[0]; }
+    }));
+    const projects = ORDER.map((k) => ({
+      label: CASES[k].name + ' — ' + L.caseStudy,
+      kind: CASES[k].n,
+      action: () => { location.hash = '#/case/' + k; }
+    }));
+    const live = [
+      { label: CASES.eduschedule.name + ' — ' + L.openLive, kind: '↗', action: () => window.open(CASES.eduschedule.live, '_blank', 'noopener') },
+      { label: CASES.shaarawi.name + ' — ' + L.openLive, kind: '↗', action: () => window.open(CASES.shaarawi.live, '_blank', 'noopener') },
+      { label: CASES.linea.name + ' — ' + L.openLive, kind: '↗', action: () => window.open(CASES.linea.live, '_blank', 'noopener') },
+      { label: CASES.repofinder.name + ' — ' + L.openLive, kind: '↗', action: () => window.open(CASES.repofinder.live, '_blank', 'noopener') }
+    ];
+    return base.concat(projects, live);
+  }
+
+  const ALL = buildRows();
+
+  function renderList(q) {
+    const L = L2[lang()];
+    const needle = q.trim().toLowerCase();
+    rows = ALL.filter((r) => !needle || r.label.toLowerCase().includes(needle));
+    sel = 0;
+    if (!rows.length) {
+      list.innerHTML = '<li class="cmdk-empty" aria-disabled="true">' + L.empty + '</li>';
+      return;
+    }
+    list.innerHTML = rows.map((r, i) =>
+      '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '">' +
+      '<span>' + r.label + '</span><span class="k">' + r.kind + '</span></li>').join('');
+  }
+
+  function openPalette() {
+    palette.classList.add('on');
+    input.value = '';
+    renderList('');
+    input.focus();
+    document.documentElement.classList.add('case-open');
+  }
+  function closePalette() {
+    palette.classList.remove('on');
+    if (!openKey) document.documentElement.classList.remove('case-open');
+  }
+  function move(d) {
+    if (!rows.length) return;
+    sel = (sel + d + rows.length) % rows.length;
+    list.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', String(i === sel)));
+    const cur = list.querySelector('li[aria-selected="true"]');
+    if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+  function run() {
+    const row = rows[sel];
+    if (!row) return;
+    closePalette();
+    row.action();
+  }
+
+  btn.addEventListener('click', openPalette);
+  input.addEventListener('input', () => renderList(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+  });
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-i]');
+    if (!li) return;
+    sel = Number(li.dataset.i);
+    run();
+  });
+  palette.addEventListener('mousedown', (e) => { if (e.target === palette) closePalette(); });
+  palette.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closePalette(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (palette.classList.contains('on')) { closePalette(); return; }
+    if (openKey) { location.hash = '#work'; }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      palette.classList.contains('on') ? closePalette() : openPalette();
+    }
+  });
+
+  /* =========================================================
+     5. language: repaint the added UI when his toggle flips
+     ========================================================= */
+  function repaint() {
+    document.querySelectorAll('[data-case]').forEach((b) => { b.textContent = L2[lang()].caseStudy + ' →'; });
+    document.querySelectorAll('[data-demo]').forEach((b) => { b.textContent = L2[lang()].liveDemo + ' ↓'; });
+    input.placeholder = L2[lang()].placeholder;
+    const proofEl = document.querySelector('.proof-inner');
+    if (proofEl) {
+      proofEl.innerHTML = L2[lang()].proof.map((p) => '<div class="proof-i"><b>' + p[0] + '</b><span>' + p[1] + '</span></div>').join('');
+    }
+    if (openKey) renderCase(openKey);
+    if (palette.classList.contains('on')) renderList(input.value);
+  }
+  new MutationObserver(repaint).observe(root, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+  input.placeholder = L2[lang()].placeholder;
+  route();
 })();
 
 </script>
