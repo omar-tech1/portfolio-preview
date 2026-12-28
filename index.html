@@ -1781,7 +1781,13 @@ html.case-open, html.case-open body { overflow: hidden; }
 .case-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 62ch; }
 .case-list li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.65; color: #cfd6cb; }
 .case-list li::before {
-  content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 1px; background: var(--lime);
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--lime);
+  font-size: 13px;
+  line-height: 1.65;
 }
 html[dir="rtl"] .case-list li { padding-left: 0; padding-right: 18px; }
 html[dir="rtl"] .case-list li::before { left: auto; right: 0; }
